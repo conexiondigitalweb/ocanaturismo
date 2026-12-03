@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { Where } from 'payload'
+import { Hotel, UtensilsCrossed, Plane, Palette, Bus, ClipboardList, type LucideIcon } from 'lucide-react'
 import { getPayloadClient } from '@/lib/payload'
 import type { Prestador } from '@/payload-types'
 
@@ -17,13 +18,17 @@ const tipoLabel: Record<string, string> = {
   otro: 'Otro',
 }
 
-const tipoEmoji: Record<string, string> = {
-  hotel: '🏨',
-  restaurante: '🍽️',
-  agencia: '✈️',
-  artesano: '🎨',
-  transporte: '🚌',
-  otro: '📋',
+// Antes eran emojis nativos del sistema operativo (🏨🍽️✈️🎨🚌📋) — se
+// veían inconsistentes entre plataformas y es una de las señales más
+// reconocibles de sitio generado rápido/sin diseño. Íconos Lucide, mismo
+// set que ya usa Atractivos.
+const tipoIcon: Record<string, LucideIcon> = {
+  hotel: Hotel,
+  restaurante: UtensilsCrossed,
+  agencia: Plane,
+  artesano: Palette,
+  transporte: Bus,
+  otro: ClipboardList,
 }
 
 interface Props {
@@ -78,25 +83,33 @@ export default async function DirectorioPage({ searchParams }: Props) {
           >
             Todos
           </a>
-          {tipos.map((t) => (
-            <a
-              key={t}
-              href={`?tipo=${t}`}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                tipo === t ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              {tipoEmoji[t]} {tipoLabel[t]}
-            </a>
-          ))}
+          {tipos.map((t) => {
+            const Icon = tipoIcon[t]
+            return (
+              <a
+                key={t}
+                href={`?tipo=${t}`}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                  tipo === t ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                <Icon size={15} strokeWidth={2} />
+                {tipoLabel[t]}
+              </a>
+            )
+          })}
         </div>
 
         {prestadores.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {prestadores.map((p) => (
+            {prestadores.map((p) => {
+              const Icon = tipoIcon[p.tipo] || ClipboardList
+              return (
               <div key={p.id} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
                 <div className="flex items-start gap-3">
-                  <div className="text-3xl mt-1">{tipoEmoji[p.tipo] || '📋'}</div>
+                  <div className="mt-1 shrink-0 w-10 h-10 rounded-lg bg-terracota-50 text-terracota-700 flex items-center justify-center">
+                    <Icon size={20} strokeWidth={2} />
+                  </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-gray-800 leading-tight">{p.nombre}</h3>
                     <p className="text-xs text-gray-500 mt-0.5">{tipoLabel[p.tipo] || p.tipo}</p>
@@ -126,7 +139,8 @@ export default async function DirectorioPage({ searchParams }: Props) {
                   </div>
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
         ) : (
           <div className="text-center py-20 text-gray-400">
