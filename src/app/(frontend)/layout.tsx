@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { Fraunces, Inter } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import '../globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -54,6 +56,10 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        {/* Solo en el frontend público — el panel de admin tiene su propio
+            root layout y no necesita analítica de visitantes. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

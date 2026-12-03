@@ -110,6 +110,7 @@ export default async function AtractivoPage({ params }: Props) {
                     alt={heroAlt}
                     fill
                     priority
+                    fetchPriority="high"
                     sizes="(min-width: 1024px) 66vw, 100vw"
                     className="object-cover"
                   />
