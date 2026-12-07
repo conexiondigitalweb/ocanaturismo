@@ -14,21 +14,24 @@ const nextConfig: NextConfig = {
   webpack: (config, { isServer }) => {
     if (!isServer) {
       // @payloadcms/storage-vercel-blob siempre registra su client upload
-      // handler en el importMap del admin (aunque no usemos clientUploads).
-      // Ese handler importa un barrel de @payloadcms/plugin-cloud-storage
-      // que arrastra utilidades server-only (undici, vía payload/uploads/
-      // getExternalFile) al bundle del navegador y rompe el build de
-      // producción con "node:buffer"/"node:console" sin manejar. undici
-      // nunca se ejecuta realmente en el cliente, así que se alía a un
-      // módulo vacío solo para el bundle del navegador.
+      // handler en el importMap del admin. Ese handler importa un barrel de
+      // @payloadcms/plugin-cloud-storage que arrastra utilidades server-only
+      // (fs, el undici real de Node, vía payload/uploads/getExternalFile) al
+      // bundle del navegador y rompe el build de producción con
+      // "node:buffer"/"node:console" sin manejar.
+      //
+      // OJO: NO alies 'undici' a false acá (se intentó, rompió clientUploads
+      // con "(0, S.fetch) is not a function"). @vercel/blob/client SÍ importa
+      // undici de verdad en el navegador, pero su package.json trae un campo
+      // "browser" que lo redirige a un shim propio (dist/undici-browser.js,
+      // solo `export const fetch = globalThis.fetch`) — un alias genérico de
+      // undici por nombre le gana a ese mapeo y deja fetch en undefined.
+      // Cortamos la fuga en su origen en vez de por el nombre del paquete:
+      // 'payload/internal' es lo único que realmente arrastra el undici de
+      // Payload al navegador.
       config.resolve.alias = {
         ...config.resolve.alias,
-        // Corta la fuga en su origen: resolveSignedURLKey.js (server-only,
-        // solo usado para clientUploads con signed URLs, que no usamos)
-        // importa 'payload/internal', que arrastra el core entero de
-        // Payload (fs, undici, etc.) al bundle del navegador.
         'payload/internal': false,
-        undici: false,
       }
     }
     return config
