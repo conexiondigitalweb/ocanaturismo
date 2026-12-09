@@ -94,6 +94,13 @@ export default buildConfig({
             // choca con el límite de tamaño de body de las funciones de
             // Vercel (4.5MB) antes de llegar siquiera a Payload.
             clientUploads: true,
+            // Por defecto Payload NO le agrega sufijo al nombre del archivo,
+            // así que dos fotos con el mismo nombre genérico (ej. "Diseño sin
+            // título.png", default de Canva/Figma) chocan contra el mismo
+            // blob y Vercel rechaza la segunda subida con "This blob already
+            // exists". Un sufijo aleatorio evita la colisión sin que el
+            // colaborador tenga que renombrar archivos a mano.
+            addRandomSuffix: true,
           }),
         ]
       : []),
