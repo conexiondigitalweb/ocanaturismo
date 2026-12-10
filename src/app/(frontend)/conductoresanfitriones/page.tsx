@@ -222,8 +222,8 @@ export default async function ConductoresAnfitrionesPage() {
       <section className="relative min-h-[70svh] sm:min-h-[80vh] flex items-center overflow-hidden bg-bosque-900">
         <div className="absolute inset-0">
           <Image
-            src={`${BASE}/cristo-rey.jpg`}
-            alt="Vista panorámica de Ocaña desde el mirador de Cristo Rey"
+            src={`${BASE}/hero-panoramica.jpg`}
+            alt="Vista panorámica del parque principal de Ocaña"
             fill
             priority
             fetchPriority="high"
