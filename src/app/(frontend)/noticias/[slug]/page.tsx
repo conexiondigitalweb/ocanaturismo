@@ -67,7 +67,7 @@ export default async function NoticiaPage({ params }: Props) {
           </div>
         )}
         <div className="mt-10 pt-6 border-t border-gray-200">
-          <Link href="/noticias" className="text-terracota-600 hover:text-terracota-700 font-medium flex items-center gap-1">
+          <Link href="/noticias" className="text-terracota-700 hover:text-terracota-800 font-medium flex items-center gap-1">
             ← Volver a noticias
           </Link>
         </div>
