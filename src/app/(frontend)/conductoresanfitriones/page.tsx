@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Bus, Car, ShieldAlert } from 'lucide-react'
+import { Bus, Car, Download, ShieldAlert } from 'lucide-react'
 import { getPayloadClient } from '@/lib/payload'
 import { getMediaUrl } from '@/lib/media'
 import Reveal from '@/components/ui/Reveal'
@@ -26,6 +26,8 @@ export const metadata: Metadata = {
 }
 
 const BASE = '/conductores-anfitriones'
+const CARTILLA_PDF_URL =
+  'https://voiowleamwmxg59d.public.blob.vercel-storage.com/cartillas/cartilla-conductores-anfitriones.pdf'
 
 type Acento = 'terracota' | 'bosque' | 'dorado' | 'turquesa'
 
@@ -244,6 +246,16 @@ export default async function ConductoresAnfitrionesPage() {
               Ocaña, mil formas de enamorarse. Una guía para quienes llevan a nuestros visitantes por
               la ciudad — y la responsabilidad de hacerlo con cuidado.
             </p>
+            <a
+              href={CARTILLA_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              className="inline-flex items-center gap-2 bg-dorado-400 hover:bg-dorado-300 text-bosque-950 font-semibold rounded-full px-6 py-3 mt-8 transition-colors shadow-lg"
+            >
+              <Download size={18} />
+              Descargar cartilla en PDF
+            </a>
           </Reveal>
         </div>
       </section>
