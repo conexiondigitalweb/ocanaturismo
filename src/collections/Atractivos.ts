@@ -42,6 +42,14 @@ export const Atractivos: CollectionConfig = {
       admin: {
         description: 'Se genera automáticamente desde el nombre',
       },
+      // El required por defecto de Payload valida el valor tal cual está en
+      // el navegador, antes de que el hook de abajo tenga oportunidad de
+      // generarlo — por eso aceptamos tambien que "nombre" esté lleno, para
+      // no bloquear el guardado del lado del cliente.
+      validate: (value: string | null | undefined, { siblingData }: { siblingData?: { nombre?: string } }) => {
+        if (value || siblingData?.nombre) return true
+        return 'El slug es obligatorio (o escribe un nombre para generarlo automáticamente)'
+      },
       hooks: {
         beforeValidate: [
           ({ value, data }) => {
@@ -63,7 +71,10 @@ export const Atractivos: CollectionConfig = {
       name: 'categoria',
       type: 'select',
       label: 'Categoría (legacy)',
-      required: true,
+      // Ya no es obligatorio: quedó oculto al migrar a "categorias"
+      // (multi-selección) y, al no ser visible en el formulario, un
+      // required:true bloqueaba la creación de CUALQUIER Atractivo nuevo.
+      // El dato de los 25 atractivos migrados se conserva intacto.
       admin: {
         hidden: true,
         description: 'Reemplazado por "categorias" (multi-selección). Se conserva oculto por ahora, no editar.',
