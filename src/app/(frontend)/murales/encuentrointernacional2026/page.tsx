@@ -105,6 +105,7 @@ export default function EncuentroMuralismo2026Page() {
           alt="Mural terminado del Barrio Llano Chávez, Encuentro Internacional de Muralismo Ocaña 2026"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
         />

@@ -64,6 +64,7 @@ export default async function HomePage() {
             alt="Catedral Santa Ana de Ocaña vista desde el parque principal"
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             // object-position con sesgo hacia arriba: la foto original tiene
             // mucho piso de la plaza y poco margen sobre la torre, así que un
@@ -145,7 +146,7 @@ export default async function HomePage() {
             </Reveal>
             <Link
               href="/atractivos"
-              className="mt-4 md:mt-0 text-terracota-600 hover:text-terracota-700 font-medium flex items-center gap-1"
+              className="mt-4 md:mt-0 text-terracota-700 hover:text-terracota-800 font-medium flex items-center gap-1"
             >
               Ver todos
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -276,7 +277,7 @@ export default async function HomePage() {
                 </div>
                 <Link
                   href="/eventos"
-                  className="mt-4 md:mt-0 text-terracota-600 hover:text-terracota-700 font-medium flex items-center gap-1"
+                  className="mt-4 md:mt-0 text-terracota-700 hover:text-terracota-800 font-medium flex items-center gap-1"
                 >
                   Ver agenda completa
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
