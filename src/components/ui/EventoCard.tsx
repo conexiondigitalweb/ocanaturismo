@@ -1,12 +1,14 @@
 import Link from 'next/link'
+import { MapPin } from 'lucide-react'
 
-const tipoConfig: Record<string, { color: string }> = {
-  cultural: { color: 'bg-blue-100 text-blue-800' },
-  religioso: { color: 'bg-purple-100 text-purple-800' },
-  deportivo: { color: 'bg-green-100 text-green-800' },
-  gastronomico: { color: 'bg-orange-100 text-orange-800' },
-  folclorico: { color: 'bg-pink-100 text-pink-800' },
-  otro: { color: 'bg-gray-100 text-gray-800' },
+// Un punto de color de la paleta de marca por tipo de evento; el texto queda neutro.
+const tipoConfig: Record<string, { dot: string }> = {
+  cultural: { dot: 'bg-turquesa-500' },
+  religioso: { dot: 'bg-dorado-500' },
+  deportivo: { dot: 'bg-bosque-500' },
+  gastronomico: { dot: 'bg-terracota-500' },
+  folclorico: { dot: 'bg-dorado-700' },
+  otro: { dot: 'bg-tinta-500' },
 }
 
 const tipoLabel: Record<string, string> = {
@@ -31,38 +33,40 @@ export default function EventoCard({ nombre, slug, tipo, fechaInicio, lugar, org
   const config = tipo ? tipoConfig[tipo] : undefined
   const label = tipo ? tipoLabel[tipo] : ''
 
-  const fecha = fechaInicio
-    ? new Date(fechaInicio).toLocaleDateString('es-CO', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      })
-    : null
+  const fecha = fechaInicio ? new Date(fechaInicio) : null
 
   return (
-    <Link href={`/eventos/${slug}`} className="group block">
-      <div className="bg-white rounded-xl border border-gray-200 p-5 card-hover flex gap-4">
-        {/* Date block */}
+    <Link href={`/eventos/${slug}`} className="group block h-full active:scale-[0.98] transition-transform duration-150">
+      <div className="h-full bg-cal-50 rounded-xl border border-tinta-900/10 shadow-sm group-hover:shadow-md transition-shadow duration-200 p-5 flex gap-4">
+        {/* Bloque de fecha: el día es la cifra, el mes va en texto pequeño */}
         {fecha && (
-          <div className="flex-shrink-0 w-16 text-center">
-            <div className="bg-terracota-600 text-white rounded-t-lg py-1 text-xs font-bold uppercase">
-              {new Date(fechaInicio!).toLocaleDateString('es-CO', { month: 'short' })}
+          <div className="flex-shrink-0 w-14 text-center pt-0.5">
+            <div className="text-sm text-terracota-700 font-medium">
+              {fecha.toLocaleDateString('es-CO', { month: 'short' }).replace('.', '')}
             </div>
-            <div className="bg-terracota-50 border border-terracota-200 rounded-b-lg py-2 text-2xl font-bold text-terracota-700">
-              {new Date(fechaInicio!).getDate()}
+            <div className="font-display text-3xl font-medium tabular-nums leading-none text-tinta-900 mt-1">
+              {fecha.getDate()}
             </div>
           </div>
         )}
 
-        <div className="flex-1 min-w-0">
+        <div className={`flex-1 min-w-0 ${fecha ? 'border-l border-tinta-900/10 pl-4' : ''}`}>
           {tipo && (
-            <span className={`category-badge ${config?.color} mb-2 inline-block`}>{label}</span>
+            <span className="flex items-center gap-1.5 text-xs text-tinta-600 mb-2">
+              <span className={`w-1.5 h-1.5 rounded-full ${config?.dot ?? 'bg-tinta-500'}`} />
+              {label}
+            </span>
           )}
-          <h3 className="font-display font-semibold text-gray-800 group-hover:text-terracota-600 transition-colors leading-tight">
+          <h3 className="font-display font-medium text-tinta-900 group-hover:text-terracota-700 transition-colors duration-150 leading-tight">
             {nombre}
           </h3>
-          {lugar && <p className="text-gray-500 text-sm mt-1">📍 {lugar}</p>}
-          {organizador && <p className="text-gray-400 text-xs mt-1">{organizador}</p>}
+          {lugar && (
+            <p className="flex items-center gap-1.5 text-tinta-600 text-sm mt-2">
+              <MapPin size={14} strokeWidth={1.5} className="shrink-0" />
+              {lugar}
+            </p>
+          )}
+          {organizador && <p className="text-tinta-500 text-xs mt-1">{organizador}</p>}
         </div>
       </div>
     </Link>

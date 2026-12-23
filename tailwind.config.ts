@@ -52,6 +52,22 @@ const config: Config = {
           800: '#224324',
           900: '#1c3720',
         },
+        // Neutros cálidos tomados de la ciudad: cal (muros encalados) para
+        // superficies y tinta para texto. Reemplazan a los grises fríos en
+        // el Home; el resto del sitio sigue usando gray-* sin cambios.
+        cal: {
+          50: '#fdfbf7',
+          100: '#f7f4ee',
+          200: '#efe9df',
+          300: '#e4dccd',
+        },
+        tinta: {
+          500: '#6f6659',
+          600: '#5e554a',
+          800: '#2b2620',
+          900: '#1f1b16',
+          950: '#14110d',
+        },
         turquesa: {
           50: '#eefcfb',
           100: '#d3f6f3',
